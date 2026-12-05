@@ -1,72 +1,84 @@
-import { Palette, Sparkles, Film, Box, PenTool, Zap } from 'lucide-react';
-
-const tags = [
-  { icon: Film, label: '视频创作' },
-  { icon: Palette, label: '平面设计' },
-  { icon: Box, label: '三维建模' },
-  { icon: PenTool, label: '插画绘画' },
-  { icon: Sparkles, label: 'AI 创意' },
-  { icon: Zap, label: '动态图形' },
+const focusAreas = [
+  '代码动画',
+  '视频动画',
+  '平面设计',
+  '三维建模',
+  '插画绘画',
+  'AI 创意',
 ];
 
 export default function About() {
   return (
-    <section id="about" className="section-padding relative">
+    <section
+      id="about"
+      className="py-24 md:py-32 border-t border-[var(--glass-hairline)] scroll-mt-20"
+    >
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <span className="text-amber-gold font-medium tracking-wider uppercase text-sm">关于我</span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold mt-4 text-cream">
-            认识一下我
-          </h2>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left: Sculpted Dark Glass Artwork Portrait */}
+          <div className="lg:col-span-5">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-[2.5rem] overflow-hidden opacity-35 blur-[48px] saturate-150"
+              >
+                <img
+                  src="/works/web/images/cg-1.jpg"
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div className="relative">
-            <div className="aspect-square rounded-2xl overflow-hidden glass-light p-2">
-              <div className="w-full h-full rounded-xl bg-gradient-to-br from-amber-gold/20 via-terracotta/20 to-sage/20 flex items-center justify-center">
-                <div className="text-center">
-                  <Palette size={120} className="text-amber-gold/50 mx-auto mb-4" />
-                  <div className="text-amber-gold/60 font-display text-xl">张良</div>
+              <div className="relative liquid-glass rounded-[32px] p-2">
+                <div className="relative overflow-hidden rounded-[24px] aspect-[4/4.4] bg-black">
+                  <img
+                    src="/works/web/images/cg-1.jpg"
+                    alt="张良数字艺术代表作"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                  <div className="absolute inset-x-4 bottom-4 rounded-2xl p-4 bg-black/50 backdrop-blur-2xl border border-white/15">
+                    <div className="text-base font-semibold tracking-[-0.015em] text-white">
+                      张良
+                    </div>
+                    <div className="mt-0.5 text-xs text-white/70">
+                      长江大学 · 数字媒体艺术专业
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-amber-gold/20 rounded-full blur-2xl" />
-            <div className="absolute -top-6 -left-6 w-24 h-24 bg-terracotta/20 rounded-full blur-2xl" />
           </div>
 
-          <div>
-            <h3 className="text-2xl md:text-3xl font-display font-semibold text-cream mb-6">
-              热爱<span className="text-amber-gold">AI 创意</span>的数字媒体艺术学生
-            </h3>
-            <p className="text-cream/70 leading-relaxed mb-6">
-              我是张良，一名数字媒体艺术专业的大三学生。我对人工智能在艺术创作中的应用充满热情，
-              热衷于探索 AI 工具如 Sora、Veo、Claude、DeepSeek 等在数字艺术领域的无限可能。
-            </p>
-            <p className="text-cream/70 leading-relaxed mb-6">
-              我相信 AI 不是替代创作者，而是赋能创作者的最佳伙伴。通过 Codex Agent 等工具，
-              我能够更高效地将创意转化为现实，创作出融合技术与艺术的独特作品。
-            </p>
-            <p className="text-cream/70 leading-relaxed mb-8">
-              在这个 AI 飞速发展的时代，我致力于成为连接艺术创意与前沿技术的桥梁，
-              用数字媒体讲述独特的视觉故事。
+          {/* Right: Quiet Apple-style editorial narrative */}
+          <div className="lg:col-span-7">
+            <h2 className="text-4xl sm:text-5xl font-display font-semibold tracking-[-0.035em] text-[var(--ink-primary)] text-balance">
+              关于我
+            </h2>
+
+            <p className="mt-6 text-xl sm:text-2xl font-medium tracking-[-0.02em] leading-[1.4] text-[var(--ink-primary)] max-w-[32ch]">
+              让代码、影像与人工智能，成为克制而有温度的视觉语言。
             </p>
 
-            <div className="mb-6">
-              <h4 className="text-amber-gold font-medium mb-3 text-sm">创作方向</h4>
-              <div className="flex flex-wrap gap-2">
-                {tags.map((tag) => {
-                  const Icon = tag.icon;
-                  return (
-                    <div
-                      key={tag.label}
-                      className="glass-light rounded-full px-4 py-2 flex items-center gap-2 text-cream/80 text-sm"
-                    >
-                      <Icon size={14} className="text-amber-gold" />
-                      <span>{tag.label}</span>
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="mt-6 space-y-4 text-[15px] sm:text-base text-[var(--ink-secondary)] leading-[1.85] max-w-[58ch]">
+              <p>
+                我是张良，长江大学数字媒体艺术专业学生。长期探索人工智能与程序化视觉在艺术表达中的可能性，熟练结合 Antigravity、Claude、Muse、Codex、Sora、Veo 等前沿工具进行影像与交互实验。
+              </p>
+              <p>
+                从 Three.js 立体纸艺动态短片、代码驱动 MV，到 AIGC 影像复原与三维雕塑，我致力于让创意以更立体、更流畅、更可感知的方式呈现。
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-2">
+              {focusAreas.map((area) => (
+                <span
+                  key={area}
+                  className="rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] bg-[var(--glass-subtle)] border border-[var(--glass-hairline)]"
+                >
+                  {area}
+                </span>
+              ))}
             </div>
           </div>
         </div>

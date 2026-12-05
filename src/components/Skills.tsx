@@ -1,149 +1,161 @@
-import { useState, useEffect, useRef } from 'react';
-import { Sparkles, Brain, Wand2, Code, Palette, Zap } from 'lucide-react';
+import { useState, useMemo, type MouseEvent } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { creativeTools, toolCategories, type ToolCategoryKey } from '@/data/skills';
+import LiquidTabs from '@/components/LiquidTabs';
 import { cn } from '@/lib/utils';
 
-const aiSkills = [
-  { 
-    name: 'Sora', 
-    level: 90, 
-    category: 'video',
-    description: 'AI 视频生成'
-  },
-  { 
-    name: 'Veo', 
-    level: 88, 
-    category: 'video',
-    description: 'Google AI 视频'
-  },
-  { 
-    name: 'Claude', 
-    level: 95, 
-    category: 'assistant',
-    description: 'AI 创意助手'
-  },
-  { 
-    name: 'DeepSeek V4 Pro', 
-    level: 92, 
-    category: 'assistant',
-    description: '深度推理'
-  },
-  { 
-    name: 'Codex Agent', 
-    level: 85, 
-    category: 'coding',
-    description: 'AI 编程'
-  },
-  { 
-    name: 'Midjourney', 
-    level: 88, 
-    category: 'image',
-    description: 'AI 图像创作'
-  },
-  { 
-    name: 'Figma', 
-    level: 82, 
-    category: 'design',
-    description: 'UI/UX 设计'
-  },
-  { 
-    name: 'After Effects', 
-    level: 78, 
-    category: 'design',
-    description: '动效设计'
-  },
+const categoryLabel: Record<Exclude<ToolCategoryKey, 'all'>, string> = {
+  agent: 'AI 代理',
+  video: '视频生成',
+  image: '图像创意',
+  assistant: 'AI 模型',
+  design: '三维设计',
+};
+
+const INITIAL_ALL_COUNT = 6;
+const FEATURED_TOOL_ORDER = [
+  'Antigravity',
+  'Claude',
+  'Muse',
+  'Codex Agent',
+  'Sora',
+  'Three.js / WebGL',
 ];
 
-const categories = [
-  { key: 'all', label: '全部', icon: Zap },
-  { key: 'video', label: '视频生成', icon: Sparkles },
-  { key: 'assistant', label: 'AI助手', icon: Brain },
-  { key: 'coding', label: '编程辅助', icon: Code },
-  { key: 'image', label: '图像创作', icon: Palette },
-  { key: 'design', label: '设计工具', icon: Wand2 },
-];
+function updatePointer(e: MouseEvent<HTMLDivElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+}
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const [activeCategory, setActiveCategory] = useState<ToolCategoryKey>('all');
+  const [isAllExpanded, setIsAllExpanded] = useState(false);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.2 }
-    );
+  const tabOptions = useMemo(
+    () =>
+      toolCategories.map((cat) => ({
+        key: cat.key as ToolCategoryKey,
+        label: cat.label,
+        count:
+          cat.key === 'all'
+            ? creativeTools.length
+            : creativeTools.filter((t) => t.category === cat.key).length,
+      })),
+    []
+  );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
+  // In "all" view, keep the 6 core flagship tools in the top 2 rows so expanding appends cleanly below
+  const orderedAllTools = useMemo(() => {
+    const featured = FEATURED_TOOL_ORDER.map((name) =>
+      creativeTools.find((t) => t.name === name)
+    ).filter((t): t is (typeof creativeTools)[number] => Boolean(t));
+    const rest = creativeTools.filter((t) => !FEATURED_TOOL_ORDER.includes(t.name));
+    return [...featured, ...rest];
   }, []);
 
-  const filteredSkills = activeCategory === 'all' 
-    ? aiSkills 
-    : aiSkills.filter((skill) => skill.category === activeCategory);
+  const isAllTab = activeCategory === 'all';
+  const displayedTools = isAllTab
+    ? isAllExpanded
+      ? orderedAllTools
+      : orderedAllTools.slice(0, INITIAL_ALL_COUNT)
+    : creativeTools.filter((tool) => tool.category === activeCategory);
+
+  const remainingCount = orderedAllTools.length - INITIAL_ALL_COUNT;
+
+  const handleCategoryChange = (next: ToolCategoryKey) => {
+    setActiveCategory(next);
+    if (next !== 'all') {
+      setIsAllExpanded(false);
+    }
+  };
 
   return (
-    <section ref={sectionRef} id="skills" className="py-16 md:py-20 bg-charcoal-dark/30">
+    <section
+      id="skills"
+      className="py-24 md:py-32 border-t border-[var(--glass-hairline)] scroll-mt-20"
+    >
       <div className="container mx-auto px-6">
-        <div className="text-center mb-10">
-          <span className="text-amber-gold font-medium tracking-wider uppercase text-sm">我的技能</span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mt-2 text-cream">
-            AI 工具 & 专业技能
-          </h2>
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-12">
+          <div>
+            <h2 className="text-4xl sm:text-5xl font-display font-semibold tracking-[-0.035em] text-[var(--ink-primary)] text-balance">
+              工具与工作流
+            </h2>
+            <p className="mt-3 text-base text-[var(--ink-muted)] tabular-nums">
+              覆盖 AI 代理、视频生成、图像创意与三维交互的 {creativeTools.length} 项常用工具
+            </p>
+          </div>
+
+          <LiquidTabs<ToolCategoryKey>
+            options={tabOptions}
+            activeKey={activeCategory}
+            onChange={handleCategoryChange}
+            ariaLabel="工具分类筛选"
+            className="self-start xl:self-auto"
+          />
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {categories.map((category) => {
-            const Icon = category.icon;
+        <div
+          key={activeCategory}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          {displayedTools.map((tool, index) => {
+            const staggerIndex =
+              isAllTab && isAllExpanded && index >= INITIAL_ALL_COUNT
+                ? index - INITIAL_ALL_COUNT
+                : index;
+
             return (
-              <button
-                key={category.key}
-                onClick={() => setActiveCategory(category.key)}
-                className={cn(
-                  'flex items-center gap-1.5 px-4 py-2 rounded-full transition-all duration-300 text-xs',
-                  activeCategory === category.key
-                    ? 'bg-gradient-gold text-charcoal font-semibold shadow-lg shadow-amber-gold/30'
-                    : 'glass-light text-cream/80 hover:text-amber-gold hover:border-amber-gold/50'
-                )}
+              <div
+                key={tool.name}
+                onMouseMove={updatePointer}
+                style={{ animationDelay: `${Math.min(staggerIndex * 30, 210)}ms` }}
+                className="liquid-panel animate-liquid-item rounded-[24px] p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5"
               >
-                <Icon size={14} />
-                <span>{category.label}</span>
-              </button>
+                <div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+                      {tool.name}
+                    </h3>
+                    <span className="shrink-0 text-[11px] font-medium text-[var(--ink-muted)]">
+                      {categoryLabel[tool.category]}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs font-medium text-[var(--accent-primary)]">
+                    {tool.role}
+                  </p>
+                </div>
+                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                  {tool.workflow}
+                </p>
+              </div>
             );
           })}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-          {filteredSkills.map((skill, index) => (
-            <div key={skill.name} className="glass-light rounded-xl p-4">
-              <div className="flex justify-between items-center mb-2">
-                <div>
-                  <span className="text-cream font-medium">{skill.name}</span>
-                  <span className="text-cream/50 text-xs ml-2">{skill.description}</span>
-                </div>
-                <span className="text-amber-gold font-semibold text-sm">{skill.level}%</span>
-              </div>
-              <div className="h-1.5 bg-charcoal rounded-full overflow-hidden">
-                <div
-                  className={cn(
-                    'h-full bg-gradient-gold rounded-full skill-bar-fill',
-                    isVisible && 'active'
-                  )}
-                  style={{
-                    '--skill-level': `${skill.level}%`,
-                    transitionDelay: `${index * 0.08}s`,
-                  } as React.CSSProperties}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+        {isAllTab && remainingCount > 0 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setIsAllExpanded((prev) => !prev)}
+              aria-expanded={isAllExpanded}
+              className="liquid-btn-glass text-sm px-6 py-2.5"
+            >
+              <span>
+                {isAllExpanded
+                  ? '收起工具列表'
+                  : `展开全部 ${orderedAllTools.length} 项工具`}
+              </span>
+              <ChevronDown
+                size={16}
+                className={cn(
+                  'transition-transform duration-300 ease-expo-out',
+                  isAllExpanded && 'rotate-180'
+                )}
+              />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
