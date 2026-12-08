@@ -15,15 +15,21 @@ export default function Home() {
   const [activeCategory, setActiveCategory] = useState<'all' | WorkCategoryKey>('all');
   const [lightboxWork, setLightboxWork] = useState<WorkItem | null>(null);
 
+  const galleryWorks = useMemo(() => works.filter((w) => !w.heroOnly), []);
+
   const filteredWorks = useMemo(
-    () => (activeCategory === 'all' ? works : works.filter((w) => w.category === activeCategory)),
-    [activeCategory]
+    () =>
+      activeCategory === 'all'
+        ? galleryWorks
+        : galleryWorks.filter((w) => w.category === activeCategory),
+    [activeCategory, galleryWorks]
   );
 
   const lightboxList = useMemo(() => {
     if (!lightboxWork) return filteredWorks;
-    return filteredWorks.some((w) => w.id === lightboxWork.id) ? filteredWorks : works;
-  }, [filteredWorks, lightboxWork]);
+    if (lightboxWork.heroOnly) return [lightboxWork];
+    return filteredWorks.some((w) => w.id === lightboxWork.id) ? filteredWorks : galleryWorks;
+  }, [filteredWorks, lightboxWork, galleryWorks]);
 
   const handleJumpToCategory = (category: 'all' | WorkCategoryKey) => {
     setActiveCategory(category);

@@ -21,6 +21,7 @@ export interface WorkItem {
   heroInteractiveUrl?: string;
   orientation?: 'landscape' | 'portrait' | 'square';
   featured?: boolean;
+  heroOnly?: boolean;
 }
 
 export const workCategories: { key: 'all' | WorkCategoryKey; label: string }[] = [
@@ -52,6 +53,7 @@ export const works: WorkItem[] = [
     poster: '/works/web/posters/wild-horizon.jpg',
     heroInteractiveUrl: '/works/web/interactive/wild-horizon/index.html',
     featured: true,
+    heroOnly: true,
   },
   {
     id: 'code-1',

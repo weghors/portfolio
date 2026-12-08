@@ -721,6 +721,8 @@ export default function Portfolio({
   works,
   onOpenWork,
 }: PortfolioProps) {
+  const galleryWorks = useMemo(() => allWorks.filter((w) => !w.heroOnly), []);
+
   const tabOptions = useMemo(
     () =>
       workCategories.map((cat) => ({
@@ -729,21 +731,21 @@ export default function Portfolio({
         icon: categoryIconMap[cat.key],
         count:
           cat.key === 'all'
-            ? allWorks.length
-            : allWorks.filter((item) => item.category === cat.key).length,
+            ? galleryWorks.length
+            : galleryWorks.filter((item) => item.category === cat.key).length,
       })),
-    []
+    [galleryWorks]
   );
 
   const byCat = useMemo(
     () => ({
-      'code-animation': allWorks.filter((w) => w.category === 'code-animation'),
-      video: allWorks.filter((w) => w.category === 'video'),
-      image: allWorks.filter((w) => w.category === 'image'),
-      '3d': allWorks.filter((w) => w.category === '3d'),
-      illustration: allWorks.filter((w) => w.category === 'illustration'),
+      'code-animation': galleryWorks.filter((w) => w.category === 'code-animation'),
+      video: galleryWorks.filter((w) => w.category === 'video'),
+      image: galleryWorks.filter((w) => w.category === 'image'),
+      '3d': galleryWorks.filter((w) => w.category === '3d'),
+      illustration: galleryWorks.filter((w) => w.category === 'illustration'),
     }),
-    []
+    [galleryWorks]
   );
 
   const jumpToCategory = (cat: WorkCategoryKey) => {
@@ -765,7 +767,7 @@ export default function Portfolio({
             </h2>
             <p className="mt-3 text-base text-[var(--ink-muted)] tabular-nums">
               {activeCategory === 'all'
-                ? `五组策展展厅 · 共收录 ${allWorks.length} 件原创作品`
+                ? `五组策展展厅 · 共收录 ${galleryWorks.length} 件原创作品`
                 : `${chapterMeta[activeCategory].lead} 共 ${works.length} 件`}
             </p>
           </div>

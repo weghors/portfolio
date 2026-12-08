@@ -70,7 +70,7 @@ export default function Hero({ onOpenWork, onSelectCategory }: HeroProps) {
               onClick={() => onSelectCategory('all')}
               className="liquid-btn-primary"
             >
-              浏览全部 {works.length} 件作品
+              浏览全部 {works.filter((w) => !w.heroOnly).length} 件作品
             </button>
             <a
               href="#contact"
