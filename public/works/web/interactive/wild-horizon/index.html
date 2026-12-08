@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>旷野之风 · Wild Horizon</title>
+    <script type="module" crossorigin src="./assets/index-By70clC1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BeYJvJzz.css">
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Minimalist BOTW-inspired HUD -->
+    <div id="hud">
+      <!-- Top Compass -->
+      <div id="compass-wrap">
+        <div id="compass-bar">
+          <div id="compass-track"></div>
+          <div id="compass-markers"></div>
+        </div>
+        <div id="compass-pointer"></div>
+      </div>
+
+      <!-- Top-Right Progress -->
+      <div id="stats-panel">
+        <div class="stat-pill" title="已激活古代神庙">
+          <span class="stat-icon shrine-icon">◆</span>
+          <span id="shrine-count">0 / 3</span>
+        </div>
+        <div class="stat-pill" title="已发现森之精灵">
+          <span class="stat-icon sprite-icon">✦</span>
+          <span id="sprite-count">0 / 5</span>
+        </div>
+        <div class="stat-pill time-pill" title="按 T 切换时间">
+          <span id="time-label">晨光</span>
+        </div>
+      </div>
+
+      <!-- Floating Stamina Wheel (positioned near character) -->
+      <div id="stamina-wrap" class="hidden">
+        <svg id="stamina-svg" viewBox="0 0 64 64">
+          <circle class="stamina-bg" cx="32" cy="32" r="24" />
+          <circle id="stamina-ring" class="stamina-fill" cx="32" cy="32" r="24" />
+          <circle id="stamina-extra" class="stamina-extra" cx="32" cy="32" r="18" />
+        </svg>
+      </div>
+
+      <!-- Center Crosshair (subtle, shown when pointer locked) -->
+      <div id="reticle" class="hidden"></div>
+
+      <!-- Interaction Prompt -->
+      <div id="interact-prompt" class="hidden">
+        <span class="key-cap">E</span>
+        <span id="interact-text">激活古代神庙</span>
+      </div>
+
+      <!-- State Badge (Climbing / Gliding / Updraft) -->
+      <div id="state-badge" class="hidden"></div>
+
+      <!-- Discovery Toast Banner -->
+      <div id="toast-banner" class="hidden">
+        <div id="toast-sub">ANCIENT SHRINE</div>
+        <div id="toast-title">风之神庙已激活</div>
+        <div id="toast-desc">精力上限提升</div>
+      </div>
+
+      <!-- Bottom-Left Key Hints -->
+      <div id="controls-hint">
+        <span><b>WASD</b> 移动</span>
+        <span><b>Shift</b> 冲刺</span>
+        <span><b>Space</b> 跳跃 / 空中滑翔伞</span>
+        <span><b>贴崖</b> 自动攀爬</span>
+        <span><b>E</b> 交互</span>
+        <span><b>T</b> 切换昼夜</span>
+        <span><b>B</b> 远景景深</span>
+        <span><b>G</b> 光影增强</span>
+        <span><b>M</b> 音效</span>
+        <span><b>Q</b> 隐藏界面</span>
+      </div>
+    </div>
+
+    <!-- Start Screen Overlay -->
+    <div id="start-overlay">
+      <div class="title-card">
+        <div class="title-eyebrow">OPEN-AIR 3D EXPLORATION</div>
+        <h1>旷野之风</h1>
+        <p class="title-sub">从始源之塔纵身跃下，乘风滑翔、攀越绝壁、点亮三座古代神庙并寻觅隐藏的森之精灵。</p>
+        <div class="feature-chips">
+          <span>滑翔伞乘风</span>
+          <span>悬崖攀爬</span>
+          <span>精力环系统</span>
+          <span>神庙与森之精灵</span>
+        </div>
+        <button id="start-btn">踏入旷野</button>
+        <div class="start-tip">点击画面锁定视角（或按住鼠标右键拖拽旋转视角） · 按 ESC 释放鼠标</div>
+      </div>
+    </div>
+
+    <!-- Completion Overlay -->
+    <div id="victory-overlay" class="hidden">
+      <div class="title-card victory-card">
+        <div class="title-eyebrow">PLATEAU MASTERED</div>
+        <h2>旷野试炼达成</h2>
+        <p id="victory-summary">你点亮了全部古代神庙，成为自由翱翔的旅人。</p>
+        <div class="victory-actions">
+          <button id="continue-btn">继续自由探索</button>
+          <button id="restart-btn" class="secondary-btn">回到始源之塔</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

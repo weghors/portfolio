@@ -41,7 +41,18 @@ export const categoryLabelMap: Record<WorkCategoryKey, string> = {
 };
 
 export const works: WorkItem[] = [
-  // ── 代码动画（立体纸艺 / 程序化动态 MV） ──
+  // ── 代码动画（3D 实时交互 / 立体纸艺 / 程序化动态 MV） ──
+  {
+    id: 'wild-horizon',
+    title: '旷野之风 · 3D 开放世界交互',
+    subtitle: 'Three.js 自由滑翔、攀爬潜泳与动态昼夜光影',
+    category: 'code-animation',
+    type: 'interactive',
+    src: '/works/web/interactive/wild-horizon/index.html',
+    poster: '/works/web/posters/wild-horizon.jpg',
+    heroInteractiveUrl: '/works/web/interactive/wild-horizon/index.html',
+    featured: true,
+  },
   {
     id: 'code-1',
     title: '小镇姑娘 · 3D 立体书 MV',
@@ -296,7 +307,6 @@ export const works: WorkItem[] = [
     category: 'illustration',
     type: 'image',
     src: '/works/web/images/cg-1.jpg',
-    featured: true,
   },
   {
     id: 'illustration-4',

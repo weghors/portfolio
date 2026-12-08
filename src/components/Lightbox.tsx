@@ -136,7 +136,8 @@ export default function Lightbox({ work, works, onClose, onSelect }: LightboxPro
                 src={work.src}
                 title={work.title}
                 className="block w-[90vw] max-w-[1060px] h-[68vh] sm:h-auto sm:aspect-[16/9] max-h-[78vh] rounded-[1.35rem] bg-[#14100d] border-0"
-                allow="autoplay; fullscreen"
+                allow="autoplay; fullscreen; pointer-lock"
+                allowFullScreen
               />
             ) : work.type === 'video' ? (
               <video

@@ -121,7 +121,8 @@ export default function Hero({ onOpenWork, onSelectCategory }: HeroProps) {
                   src={interactiveSrc}
                   title={current.title}
                   className="w-full h-full border-0 block animate-liquid-stage"
-                  allow="autoplay; fullscreen"
+                  allow="autoplay; fullscreen; pointer-lock"
+                  allowFullScreen
                 />
 
                 {/* Minimal top-right Liquid Glass expand / open-in-new-tab controls (keeps 3D HUD unobstructed) */}
